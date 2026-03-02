@@ -1,0 +1,5 @@
+{
+  "path": "cz-emoji",
+  "conventional": true,
+  "format": "{type}{scope}: {emoji} {subject}"
+}
