@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "types": ["bun", "node"],
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
@@ -15,11 +16,12 @@
     "noUnusedParameters": false,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "baseUrl": "./src",
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["*"]
+      "@/*": ["src/*"]
     },
-    "types": ["bun-types"],
+    "declaration": true,
+    "declarationMap": true,
     "sourceMap": true
   },
   "include": ["src", "tests"],
