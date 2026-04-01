@@ -1,0 +1,12 @@
+# Branch name validation
+pattern='^(feature|fix|chore|hotfix|refactor|test)\/[A-Z]+-[a-z0-9\-]+$'
+allowed_branches='^(main|master|develop|develop-.*)$'
+
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+if [[ ! $branch =~ $allowed_branches ]] && [[ ! $branch =~ $pattern ]]; then
+  echo "❌ Invalid branch name: '$branch'"
+  echo "Expected: type/CODE-english-description"
+  echo "Example: feature/add-login-support"
+  exit 1
+fi
