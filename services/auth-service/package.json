@@ -14,11 +14,11 @@
     "typecheck": "tsc --noEmit --project tsconfig.json",
     "test": "echo \"No tests yet\"",
     "format": "prettier --check \"src/**/*.ts\"",
-    "prisma:generate": "bunx prisma generate",
-    "migration:create": "bunx prisma migrate dev --name ",
-    "migration:deploy": "bunx prisma migrate deploy",
-    "prisma:studio": "bunx prisma studio",
-    "migration:reset": "bunx prisma migrate reset",
+    "prisma:generate": "bunx prisma generate --schema=src/infrastructure/database/prisma/schema.prisma",
+    "migration:create": "bunx prisma migrate dev --schema=src/infrastructure/database/prisma/schema.prisma --name ",
+    "migration:deploy": "bunx prisma migrate deploy --schema=src/infrastructure/database/prisma/schema.prisma",
+    "prisma:studio": "bunx prisma studio --schema=src/infrastructure/database/prisma/schema.prisma",
+    "migration:reset": "bunx prisma migrate reset --schema=src/infrastructure/database/prisma/schema.prisma",
     "db:seed": "bunx prisma db seed"
   },
   "keywords": [],
@@ -26,10 +26,11 @@
   "license": "ISC",
   "dependencies": {
     "@nexusapp/shared": "workspace:^",
+    "@prisma/client": "6",
     "amqplib": "^0.10.9",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.3",
+    "dotenv": "^17.4.2",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
@@ -45,6 +46,7 @@
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.1",
     "prettier": "^3.7.1",
+    "prisma": "6",
     "tsc-alias": "^1.8.16"
   }
 }
