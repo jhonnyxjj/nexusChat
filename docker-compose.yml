@@ -1,0 +1,29 @@
+services:
+  auth-db:
+    image: mysql:8.0
+    container_name: nexusapp-auth-db
+    environment:
+      MYSQL_DATABASE: ${AUTH_DB_NAME:-nexusapp_auth_service}
+      MYSQL_USER: ${AUTH_DB_USER:-nexusapp_auth_user}
+      MYSQL_PASSWORD: ${AUTH_DB_PASSWORD:-nexusapp_auth_password}
+      MYSQL_ROOT_PASSWORD: ${AUTH_DB_ROOT_PASSWORD:-root_password}
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    ports:
+      - "${AUTH_DB_PORT:-3306}:3306"
+    volumes:
+      - auth-db-data:/var/lib/mysql
+    networks:
+      - nexusapp-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${AUTH_DB_ROOT_PASSWORD:-root_password}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  auth-db-data:
+
+networks:
+  nexusapp-network:
+    driver: bridge
