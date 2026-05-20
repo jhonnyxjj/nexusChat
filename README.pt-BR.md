@@ -393,15 +393,3 @@ nexus-chat/
 **services/user-service**: Gerencia perfis de usuários. Contém um consumidor RabbitMQ que escuta eventos de auth para sincronizar dados de usuário do registro, mais repositories e serviços para operações CRUD de usuário usando Sequelize.
 
 **services/chat-service**: Gerencia mensagens. Usa MongoDB para armazenar conversas e mensagens, Redis para cache e segue um padrão de repository para acesso a dados.
-
-## Contribuição
-
-1. Fork o repositório
-2. Crie sua branch de funcionalidade (`git checkout -b feature/nova-funcionalidade`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova funcionalidade'`)
-4. Push para a branch (`git push origin feature/nova-funcionalidade`)
-5. Abra um Pull Request
-
-## Licença
-
-Este projeto está licenciado sob a Licença ISC.
