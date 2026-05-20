@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit --project tsconfig.json",
     "test": "echo \"No tests yet\"",
     "format": "prettier --check \"src/**/*.ts\"",
+    "migration:dev": "DATABASE_URL=\"mysql://root:root_password@localhost:3306/nexusapp_auth_service\" bun run migration:create",
     "prisma:generate": "bunx prisma generate --schema=src/infrastructure/database/prisma/schema.prisma",
     "migration:create": "bunx prisma migrate dev --schema=src/infrastructure/database/prisma/schema.prisma --name ",
     "migration:deploy": "bunx prisma migrate deploy --schema=src/infrastructure/database/prisma/schema.prisma",
