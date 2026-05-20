@@ -13,7 +13,7 @@ export const createLogger = (options: CreateLoggerOptions): Logger => {
       target: 'pino-pretty',
       options: {
         colorize: true,
-        translateTime: "SYS:standard",
+        translateTime: "SYS:standard ",
       },
     }
     : undefined;
